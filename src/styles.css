@@ -1,1 +1,2 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Material+Icons');
+@import "@angular/material/prebuilt-themes/indigo-pink.css"; /* Agar custom hai toh wahan aapki theme file ka path hoga */

@@ -1,0 +1,22 @@
+.pms-main-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pms-sidenav-wrapper {
+  flex: 1;
+  background-color: #f8f9fa; /* Page background */
+}
+
+.pms-sidebar-component {
+  /* width: 260px; */
+  border-right: 1px solid #e0e4e8 !important;
+  background-color: #ffffff;
+}
+
+.pms-page-content {
+  padding: 24px;
+  /* Smooth scroll for content */
+  overflow-y: auto;
+}

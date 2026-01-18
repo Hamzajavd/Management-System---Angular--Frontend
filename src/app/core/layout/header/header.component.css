@@ -1,0 +1,69 @@
+
+.pms-header-dark {
+  background-color: #14213d !important;
+  color: white !important;
+  height: 100px;
+  display: flex;
+  align-items: center; 
+  padding: 0 30px;
+  justify-content: space-between;
+}
+
+.brand-name{
+  font-weight: 1000;
+  color: #fca311;
+}
+
+.brand-sub{
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 0px; /* Items ke beech gap */
+}
+
+/* Specific Icon Alignment Fix */
+.mat-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+
+button[mat-icon-button] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none;
+  padding: 0;
+  margin: 10px;
+}
+
+/* Profile Image ko round aur inline karne ke liye */
+.user-avatar, .default-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+}
+
+
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

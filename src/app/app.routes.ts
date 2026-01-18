@@ -1,3 +1,33 @@
-import { Routes } from '@angular/router';
+import { Routes, RouterModule} from '@angular/router';
+import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
+import { loginComponent } from './components/login/login.component';
+import { RouteGuardService } from './services/route-guard.service';
 
-export const routes: Routes = [];
+ export const routes: Routes = [
+  
+  { path: '', component: loginComponent },
+
+  {
+    path: 'dashboard',
+    component: MainLayoutComponent,
+    canActivate: [RouteGuardService],
+    data: { expectedRole: ['admin', 'user'] }, 
+    children: [
+      
+      {
+        path: 'leaderboard',
+        loadComponent: () => import('./components/leaderboard/leaderboard.component').then(m => m.LeaderboardComponent),
+        canActivate:[RouteGuardService],
+        data: { expectedRole: ['admin', 'user'] } 
+      },
+      {
+        path: 'manage-matches', 
+        loadComponent: () => import('./components/matches/matches.component').then(m => m.MatchesComponent),
+        canActivate:[RouteGuardService],
+        data: { expectedRole: ['admin', 'user'] } 
+      }
+    ]
+  },
+];
+
+

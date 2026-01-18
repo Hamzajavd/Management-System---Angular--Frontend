@@ -1,0 +1,73 @@
+<div class="management-container">
+  <div class="header-section">
+    <div class="heading">
+      <h2>Matches Management</h2>
+      <h5>Update, Delete and Create the matches</h5>
+    </div>
+    <button class="add-btn" (click)="addMatch()">+ NEW MATCH</button>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="minimal-table">
+      <thead>
+        <tr>
+          <th>STATUS</th>
+          <th>EVENT</th>
+          <th>MATCHUP</th>
+          <th>SCORE</th>
+          <th>DATE</th>
+          <th class="text-right">ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let match of matchData()">
+
+          <td data-label="STATUS">
+            <div [matMenuTriggerFor]="statusMenu" class="status-pill" [class.live]="match.status === 'Live'">
+              <span class="dot"></span>
+              {{ match.status | uppercase }}
+              <mat-icon class="drop-icon">arrow_drop_down</mat-icon>
+            </div>
+
+            <mat-menu #statusMenu="matMenu" class="modern-menu">
+              <button mat-menu-item (click)="onChangeStatus(match.match_id, 'Upcoming')">
+                <span class="dot upcoming"></span> UPCOMING
+              </button>
+              <button mat-menu-item (click)="onChangeStatus(match.match_id, 'Live')">
+                <span class="dot live"></span> LIVE
+              </button>
+              <button mat-menu-item (click)="onChangeStatus(match.match_id, 'Completed')">
+                <span class="dot completed"></span> COMPLETED
+              </button>
+            </mat-menu>
+          </td>
+
+          <td data-label="EVENT"><strong>{{ match.match_type }}</strong></td>
+
+          <td data-label="MATCHUP">
+            <span class="team">OUR TEAM</span>
+            <span class="vs">VS</span>
+            <span class="team">{{ match.opponent_team }}</span>
+          </td>
+
+          <td data-label="SCORE">
+            <span class="score-box">{{ match.our_score }} - {{ match.opponent_score }}</span>
+          </td>
+
+          <td data-label="SCHEDULE" class="dim-text">
+            <div class="date-main">{{ match.match_date | date:'dd MMM yy' }}</div>
+            <div class="time-sub">{{ match.match_date | date:'hh:mm a' }}</div>
+          </td>
+
+
+          <td class="text-right" data-label="ACTIONS">
+            <div class="action-links">
+              <button class="link-btn edit" (click)="edit(match)">EDIT</button>
+              <button class="link-btn delete" (click)="(match.match_id)">DELETE</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

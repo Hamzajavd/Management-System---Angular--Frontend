@@ -1,0 +1,19 @@
+<div class="pms-main-container">
+  <app-header (toggleSidebar)="snav.toggle()"></app-header>
+
+  <mat-sidenav-container class="pms-sidenav-wrapper">
+    <mat-sidenav #snav 
+                 [mode]="mobileQuery.matches ? 'over' : 'side'" 
+                 [opened]="!mobileQuery.matches" 
+                 class="pms-sidebar-component">
+      <app-sidebar></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="pms-page-content">
+      <div class="p-4">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+    

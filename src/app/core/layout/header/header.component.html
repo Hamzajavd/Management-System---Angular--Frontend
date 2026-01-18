@@ -1,0 +1,42 @@
+<mat-toolbar class="pms-header-dark">
+  <div class="header-left">
+    <button mat-icon-button (click)="onToggleSidebar()" class="menu-btn">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="brand-name">PMS <span class="brand-sub">Manager</span>
+  </span>
+  </div>
+   
+
+  <div>
+    <div>
+      
+    </div>
+  </div>
+  
+
+  <!-- <span class="spacer"></span> -->
+
+  <div class="header-right">
+    <button mat-icon-button class="nav-icon" matTooltip="Settings">
+      <mat-icon>notifications</mat-icon>
+    </button>
+
+    <div class="profile-container" [matMenuTriggerFor]="profileMenu">
+      @if (userPhoto) {
+        <img [src]="userPhoto" alt="User Profile" class="user-avatar">
+      } @else {
+        <div class="default-avatar">
+          <mat-icon>account_circle</mat-icon>
+        </div>
+      }
+    </div>
+
+    <mat-menu #profileMenu="matMenu" class="dark-menu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon color="warn">power_settings_new</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>

@@ -1,0 +1,84 @@
+/* Sidebar Container */
+
+*{
+  padding: 0;
+  margin: 0;
+}
+.sidebar {
+  
+  width: 260px;
+ height: 100%;
+  background-color: #14213d; /* PMS Primary Red */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding-top: 25px;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-list {
+  list-style: none;
+  width: 100%;
+}
+
+
+.nav-item {
+  margin: 15px 10px; 
+  background: #fca311; 
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 18px;
+  color: #14213d; 
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Icons styling */
+#icon {
+  color: #f1faee;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#icon:hover{
+  color: #fca311 !important
+}
+
+/* Hover aur Selected State: Item red ho jayega aur text white */
+.nav-item:hover,
+.nav-item.selected {
+  background-color: #14213d;
+ 
+  transform: translateX(5px); /* Chota sa animation */
+}
+
+.nav-item:hover .nav-link,
+.nav-item.selected .nav-link {
+   color: #ffffff !important;
+}
+
+
+
+/* Menu Name Text */
+.menuName {
+  letter-spacing: 0.5px;
+}
+
+.sidebar-footer {
+  margin-top: auto; /* Isse footer hamesha niche rahega */
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #888;  
+  border-top: 1px solid #333;
+}

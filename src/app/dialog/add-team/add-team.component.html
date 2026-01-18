@@ -1,0 +1,105 @@
+<div class="dialog-wrapper">
+  <div class="dialog-header">
+    <div class="title-area">
+      <mat-icon class="header-icon">{{ action === 'Update' ? 'edit' : 'add_circle' }}</mat-icon>
+      <h2>{{ dialogAction }} Match</h2>
+    </div>
+    <button class="close-btn" (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="custom-scroll">
+    <form [formGroup]="addForm" class="modern-form">
+
+      <div class="form-grid">
+        <div class="input-group full-width">
+          <label>Opponent Team Name</label>
+          <mat-form-field appearance="outline">
+            <input matInput formControlName="opponent_team" placeholder="e.g. Real Madrid">
+            <mat-icon matSuffix>group</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="input-group">
+          <label>Match Type</label>
+          <mat-form-field appearance="outline">
+            <mat-select formControlName="match_type">
+              <mat-option value="League">League</mat-option>
+              <mat-option value="Friendly">Friendly</mat-option>
+              <mat-option value="Tournament">Tournament</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="input-group">
+          <label>Match Date</label>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Choose a date</mat-label>
+            <input matInput [matDatepicker]="matchPicker" formControlName="match_date" (click)="matchPicker.open()"
+              readonly>
+
+            <mat-datepicker-toggle matSuffix [for]="matchPicker"></mat-datepicker-toggle>
+            <mat-datepicker #matchPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="input-group">
+  <label>Match Time</label>
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Select Time</mat-label>
+    <input matInput type="time" formControlName="match_time">
+    <mat-icon matSuffix>access_time</mat-icon>
+  </mat-form-field>
+</div>
+
+        <div class="input-group">
+          <label>Venue</label>
+          <mat-form-field appearance="outline">
+            <input matInput formControlName="venue" placeholder="e.g. Wembley Stadium">
+            <mat-icon matSuffix>place</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="input-group">
+          <label>Status</label>
+          <mat-form-field appearance="outline">
+            <mat-select formControlName="status">
+              <mat-option value="Upcoming">Upcoming</mat-option>
+              <mat-option value="Live">Live</mat-option>
+              <mat-option value="Completed">Completed</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="upload-section">
+        <label class="section-label">Team Logo</label>
+        <div class="upload-card" (click)="fileInput.click()" [class.preview-active]="imagePreview">
+          <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*">
+
+          <div *ngIf="!imagePreview" class="upload-placeholder">
+            <mat-icon>cloud_upload</mat-icon>
+            <p>Click to upload logo</p>
+            <span>Supports: JPG, PNG (Max 2MB)</span>
+          </div>
+
+          <div *ngIf="imagePreview" class="preview-container">
+            <img [src]="imagePreview" alt="logo preview">
+            <div class="change-hint">
+              <mat-icon>sync</mat-icon>
+              <span>Change Image</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-footer">
+    <button class="cancel-btn" (click)="dialogRef.close()">Cancel</button>
+    <button class="submit-btn"  (click)="handleSubmit()">
+      {{ action }} Match
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,41 @@
+<div class="main-container" *ngIf="players.length > 0">
+  
+  <div class="podium-box">
+    <div class="podium-item" *ngFor="let p of topThree; let i = index" 
+         [ngClass]="{'rank-center': i === 1, 'rank-side': i !== 1}"
+         [style.visibility]="p ? 'visible' : 'hidden'">
+      
+      <div class="avatar-container">
+        <div class="crown" *ngIf="i === 1">👑</div>
+        <img [src]="'http://localhost:8080/' + p?.image" (error)="p.image='public/1111.png'" class="player-img">
+        <div class="rank-number" [ngClass]="'pos-' + (i === 1 ? 1 : (i === 0 ? 2 : 3))">
+          {{ i === 1 ? 1 : (i === 0 ? 2 : 3) }}
+        </div>
+      </div>
+
+      <div class="player-info">
+        <div class="p-name">{{ p?.player_name }}</div>
+      </div>
+
+      <div class="stand" [ngClass]="'stand-' + (i === 1 ? 1 : (i === 0 ? 2 : 3))">
+        <div class="price-tag">${{ (p?.total_goals * 3) + p?.total_assists }}.00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="daily-comp">
+    <div class="table-header">
+      <span>#</span>
+      <span>Player</span>
+      <span>Total PTS</span>
+    </div>
+    <div class="table-row" *ngFor="let p of players; let i = index">
+      <span class="t-rank">{{ i + 1 }}</span>
+      <div class="t-player">
+        <img [src]="'http://localhost:8080/' + p.image" class="small-img">
+        {{ p.player_name }}
+      </div>
+      <span class="t-pts">{{ (p.total_goals * 3) + p.total_assists }}</span>
+    </div>
+  </div>
+</div>

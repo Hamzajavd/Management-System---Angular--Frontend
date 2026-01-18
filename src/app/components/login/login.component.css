@@ -1,0 +1,76 @@
+.main-wrapper {
+  min-height: 100vh;
+  background-color: #f4f7f9;
+}
+
+.scoreboard-card {
+  border-radius: 24px !important;
+}
+
+.scoreboard-panel {
+  background: linear-gradient(135deg, #14213d 0%, #041538);
+  min-height: 350px;
+}
+
+i{
+  padding-right: 4px;
+}
+
+.team-logo {
+  width: 80px;
+  height: 90px;
+  object-fit: contain;
+}
+
+#our_logo{
+   width: 100px;
+  height: 90px; 
+  object-fit: contain;
+}
+
+
+
+.admin-icon {
+  font-size: 40px;
+  height: 40px;
+  width: 40px;
+  margin-bottom: 10px;
+}
+
+
+.badge-status {
+  
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+
+:host .badge-status.Live {
+  background-color: #d6091e !important; 
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.5) !important;
+    
+}
+
+/* Live icon ke liye thori si blinking animation */
+.Live i {
+  margin-right: 5px;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+
+/* Mobile Adjustments */
+@media (max-width: 992px) {
+  .display-4 { font-size: 2.5rem; }
+  .p-md-5 { padding: 30px 20px !important; }
+}
