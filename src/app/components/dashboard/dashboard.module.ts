@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { MatGridListModule } from '@angular/material/grid-list'; // Example Material Module
 import { DashboardComponent } from './dashboard.component';
-import { DashboardRoutingModule } from './dashboard.routing';
+import { DashboardRoutingModule } from './dashboard.routing.module';
 
 @NgModule({
   declarations: [

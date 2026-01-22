@@ -58,4 +58,13 @@ addMatch(data: any): Observable<any> {
 
     return this.http.patch(`${this.url}/match/update`, data, { headers });
   }
+
+  deleteMatch(id: any){
+     const token =localStorage.getItem('token')
+     const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+     });
+
+     return this.http.delete(`${this.url}/match/delete-match/${id}`, {headers});
+  }
 }

@@ -110,6 +110,21 @@ edit(values:any){
   const sub = dialogRef.componentInstance.onEditTeam.subscribe({
     next: (response:any) => {
       this.allMatches();
+    },
+  })
+}
+
+
+delete(data:any){
+  const id = data.match_id
+  this.matchService.deleteMatch(id).subscribe({
+    next: (response: any) => {
+      this.snackbarService.openSnackBar(response.message, "success");
+      this.allMatches();
+    },
+     error: (err) => {
+      console.error(err);
+      this.snackbarService.openSnackBar("Failed to delete match", "error");
     }
   })
 }

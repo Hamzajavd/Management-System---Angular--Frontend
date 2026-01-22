@@ -6,6 +6,9 @@
     </div>
     <button class="add-btn" (click)="addMatch()">+ NEW MATCH</button>
   </div>
+   <hr>
+
+
 
   <div class="table-wrapper">
     <table class="minimal-table">
@@ -63,7 +66,7 @@
           <td class="text-right" data-label="ACTIONS">
             <div class="action-links">
               <button class="link-btn edit" (click)="edit(match)">EDIT</button>
-              <button class="link-btn delete" (click)="(match.match_id)">DELETE</button>
+              <button class="link-btn delete" (click)="delete(match)">DELETE</button>
             </div>
           </td>
         </tr>

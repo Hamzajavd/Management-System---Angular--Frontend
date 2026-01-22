@@ -2,6 +2,7 @@ import { Routes, RouterModule} from '@angular/router';
 import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
 import { loginComponent } from './components/login/login.component';
 import { RouteGuardService } from './services/route-guard.service';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
 
  export const routes: Routes = [
   
@@ -28,6 +29,9 @@ import { RouteGuardService } from './services/route-guard.service';
       }
     ]
   },
+
+
+  {path:'**', component: DashboardComponent }
 ];
 
 

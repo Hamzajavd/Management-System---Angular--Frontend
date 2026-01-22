@@ -12,12 +12,11 @@ export const RouteGuardService: CanActivateFn = (route, state) => {
   const userRole = localStorage.getItem('role');
   const token = localStorage.getItem('token');
 
-  // Logic: Check if token exists first (to handle refreshes)
+
   if (token && userRole) {
-    // Agar roles defined nahi hain toh allow karein
+   
     if (!expectedRoleArray || expectedRoleArray.length === 0) return true;
 
-    // Role check
     if (expectedRoleArray.includes(userRole)) {
       return true;
     } else {

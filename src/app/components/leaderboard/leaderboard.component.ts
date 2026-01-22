@@ -1,64 +1,68 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { leaderboardService } from '../../services/leaderboard.service';
-import { NgApexchartsModule } from 'ng-apexcharts';
+import { MatIconModule } from '@angular/material/icon';
+
+interface PlayerStats {
+  player_name: string;
+  photo: string | null;
+  jersey_number: number;
+  total_goals: number;
+  total_assists: number;
+  red_cards: number;
+  yellow_cards: number;
+}
 
 @Component({
   selector: 'app-leaderboard',
   standalone: true,
-  imports: [CommonModule, NgApexchartsModule],
+  imports: [CommonModule, MatIconModule],
   templateUrl: './leaderboard.component.html',
   styleUrl: './leaderboard.component.css'
 })
 export class LeaderboardComponent implements OnInit {
-
-  
   private lbService = inject(leaderboardService);
-  
-  topThree: any[] = []; // Rank 2, 1, 3 for podium
-  remainingPlayers: any[] = [];
-  statsCards: any[] = [];
-  players: any[] = [];
 
-  
+  players: PlayerStats[] = [];
+  topThree: (PlayerStats | null)[] = [];
+  remainingPlayers: PlayerStats[] = [];
+  statsCards: any[] = [];
 
   ngOnInit() {
-  //   this.topThree = [
-  //   { player_name: 'Player 2', total_goals: 10 },
-  //   { player_name: 'Player 1', total_goals: 15 },
-  //   { player_name: 'Player 3', total_goals: 5 }
-  // ];
     this.loadData();
   }
 
- loadData() {
-  this.lbService.getLeaderboard().subscribe({
-    next: (data) => {
-      console.log("Podium Data:", data);
-      if (data && data.length > 0) {
-        this.players = data;
-        
-        // Image jaisa logic: Rank 1 center mein, Rank 2 left, Rank 3 right
-        // Hum manually array set karenge positions ke liye
-        this.topThree = [
-          data[1] ? data[1] : null, // Left (Rank 2)
-          data[0] ? data[0] : null, // Center (Rank 1)
-          data[2] ? data[2] : null  // Right (Rank 3)
-        ];
+  loadData() {
+    this.lbService.getLeaderboard().subscribe({
+      next: (data) => {
+        if (data && Array.isArray(data)) {
+          this.players = data;
+          const [first, second, third] = data;
+          this.topThree = [
+            second || null, // Rank 2
+            first || null,  // Rank 1
+            third || null   // Rank 3
+          ];
 
-        this.remainingPlayers = data.length > 3 ? data.slice(3) : [];
-        this.generateStats(data);
-      }
-    }
-  });
-}
-  generateStats(data: any[]) {
-    const goals = data.reduce((s, p) => s + Number(p.total_goals), 0);
-    const assists = data.reduce((s, p) => s + Number(p.total_assists), 0);
+          this.remainingPlayers = data.slice(3);
+          this.generateStats(data);
+        }
+      },
+      error: (err) => console.error("API Error:", err)
+    });
+  }
+
+  generateStats(data: PlayerStats[]) {
+    const totals = data.reduce((acc, p) => ({
+      goals: acc.goals + Number(p.total_goals),
+      assists: acc.assists + Number(p.total_assists),
+      red: acc.red + Number(p.red_cards)
+    }), { goals: 0, assists: 0, red: 0 });
 
     this.statsCards = [
-      { title: 'Total Goals', value: goals, color: '#ec4d37' },
-      { title: 'Total Assists', value: assists, color: '#2196f3' }
+      { title: 'Total Goals', value: totals.goals, color: '#ef4444', icon: 'sports_soccer' },
+      { title: 'Total Assists', value: totals.assists, color: '#3b82f6', icon: 'handshake' },
+      { title: 'Red Cards', value: totals.red, color: '#b91c1c', icon: 'style' }
     ];
   }
 }
