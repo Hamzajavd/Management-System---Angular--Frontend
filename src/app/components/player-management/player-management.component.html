@@ -1,0 +1,49 @@
+<div class="cards-grid">
+  <div class="player-card"  *ngFor="let p of players()" [ngClass]="p.status" (click)="playersData(p.player_id)">
+    
+    <div class="jersey-watermark">{{ p.jersey_number }}</div>
+
+    <div class="card-content" >
+      <div class="image-box">
+        <img [src]="baseUrl + p.player_image" alt="player">
+        <span class="jersey-badge">#{{ p.jersey_number }}</span>
+      </div>
+
+      <div class="info-box">
+        <div class="card-header">
+          <span class="position-tag">{{ p.position }}</span>
+          <span class="status-dot" [ngClass]="p.status"></span>
+        </div>
+
+        <div class="card-body">
+          <h3 class="player-name">{{ p.name }}</h3>
+          <div class="player-meta">
+            <p>Age: <strong>{{ p.age }}</strong></p>
+            <p *ngIf="p.private_email" class="small-text">
+              <mat-icon style="font-size: 14px; height: 14px; width: 14px;">email</mat-icon> 
+              {{ p.private_email }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-meta" *ngIf="p.creator_name">
+      <span>Added by: <strong>{{ p.creator_name }}</strong></span>
+      <span>{{ p.created_at | date:'mediumDate' }}</span>
+    </div>
+
+    <div class="card-footer">
+      <div class="status-text">{{ p.status | uppercase }}</div>
+      
+      <div class="card-actions" *ngIf="role === 'admin' || role === 'coach'">
+        <button (click)="(p)" class="icon-btn edit">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button *ngIf="role === 'admin'" (click)="(p.player_id)" class="icon-btn delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

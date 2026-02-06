@@ -26,6 +26,18 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
         loadComponent: () => import('./components/matches/matches.component').then(m => m.MatchesComponent),
         canActivate:[RouteGuardService],
         data: { expectedRole: ['admin', 'user'] } 
+      },
+      {
+        path: 'players', 
+        loadComponent: () => import('./components/player-management/player-management.component').then(m => m.PlayerManagementComponent),
+        canActivate:[RouteGuardService],
+        data: { expectedRole: ['admin', 'user'] } 
+      },
+      {
+        path: 'users', 
+        loadComponent: () => import('./components/user-role/user-role.component').then(m => m.UserRoleComponent),
+        canActivate:[RouteGuardService],
+        data: { expectedRole: ['admin', 'user'] } 
       }
     ]
   },

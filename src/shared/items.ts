@@ -11,8 +11,8 @@ const MENUITEMS = [
   { state: 'dashboard', name: 'Dashboard', icon: 'dashboard', role: '' },
   { state: 'leaderboard', name: 'Leaderboard', icon: 'signal_cellular_alt', role: '' },
   { state: 'manage-matches', name: 'Matches', icon: 'sports_soccer', role: 'admin' },
-  { state: 'users', name: 'System Users', icon: 'people', role: 'admin' },
-  { state: 'settings', name: 'Configuration', icon: 'settings', role: 'admin' },
+  { state: 'players', name: 'Players', icon: 'people', role: 'admin' },
+  { state: 'users', name: 'user-role', icon: 'accessibility', role: 'admin' },
   
  
 ];

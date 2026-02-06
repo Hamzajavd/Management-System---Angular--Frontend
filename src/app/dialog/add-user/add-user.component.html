@@ -1,0 +1,105 @@
+<div class="dialog-wrapper">
+  <div class="dialog-header">
+    <div class="title-area">
+      <mat-icon class="header-icon">{{ action === 'Update' ? 'edit' : 'person_add' }}</mat-icon>
+      <h2>{{ action }} System User</h2>
+    </div>
+    <button class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="custom-scroll">
+    <form [formGroup]="addForm" class="modern-form">
+      <div class="form-grid">
+        
+        <div class="input-group ">
+          <label>Full Name</label>
+          <mat-form-field appearance="outline">
+            <input matInput formControlName="full_name" placeholder="e.g. John Doe">
+            <mat-icon matSuffix>badge</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="input-group">
+          <label>Email Address</label>
+          <mat-form-field appearance="outline">
+            <input matInput type="email" formControlName="email" placeholder="john@example.com">
+            <mat-icon matSuffix>email</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="input-group">
+  <label>System Role</label>
+  
+  <button type="button" class="menu-trigger-btn" [matMenuTriggerFor]="roleMenu">
+    <div class="trigger-content">
+      <span>{{ addForm.get('role')?.value || 'Select Role' | titlecase }}</span>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </div>
+    <mat-icon class="suffix-icon">manage_accounts</mat-icon>
+  </button>
+
+  <mat-menu #roleMenu="matMenu" class="modern-menu">
+    <button mat-menu-item (click)="addForm.get('role')?.setValue('admin')">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span>Admin</span>
+    </button>
+    <button mat-menu-item (click)="addForm.get('role')?.setValue('player')">
+      <mat-icon>sports_soccer</mat-icon>
+      <span>Player</span>
+    </button>
+    <button mat-menu-item (click)="addForm.get('role')?.setValue('coach')">
+      <mat-icon>psychology</mat-icon>
+      <span>Coach</span>
+    </button>
+    <button mat-menu-item (click)="addForm.get('role')?.setValue('scout')">
+      <mat-icon>search</mat-icon>
+      <span>Scout</span>
+    </button>
+    <button mat-menu-item (click)="addForm.get('role')?.setValue('physio')">
+      <mat-icon>medical_services</mat-icon>
+      <span>Physio</span>
+    </button>
+  </mat-menu>
+
+  <input type="hidden" formControlName="role">
+</div>
+
+        <div class="input-group">
+          <label>Age</label>
+          <mat-form-field appearance="outline">
+            <input matInput type="number" formControlName="age" placeholder="e.g. 22">
+            <mat-icon matSuffix>cake</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <ng-container *ngIf="addForm.get('role')?.value === 'player'">
+          <div class="input-group">
+            <label>Jersey Number</label>
+            <mat-form-field appearance="outline">
+              <input matInput type="number" formControlName="jersey_number" placeholder="e.g. 10">
+              <mat-icon matSuffix>numbers</mat-icon>
+            </mat-form-field>
+          </div>
+
+          <div class="input-group full-width">
+            <label>Position</label>
+            <mat-form-field appearance="outline">
+              <input matInput formControlName="position" placeholder="e.g. Forward / Midfielder">
+              <mat-icon matSuffix>sports_soccer</mat-icon>
+            </mat-form-field>
+          </div>
+        </ng-container>
+
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-footer">
+    <button class="cancel-btn">Cancel</button>
+    <button class="submit-btn" [disabled]="!addForm.valid" (click)="handleSubmit()">
+      {{ action }} User
+    </button>
+  </mat-dialog-actions>
+</div>

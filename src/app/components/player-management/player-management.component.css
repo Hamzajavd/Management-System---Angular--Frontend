@@ -1,0 +1,158 @@
+
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.player-card {
+  background: #14213d; /* Dark Navy */
+  border-radius: 15px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  transition: transform 0.3s ease;
+  border-left: 5px solid #64748b;
+  cursor: pointer;
+}
+
+.player-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Status based Border Colors */
+.player-card.active { border-left-color: #22c55e; }
+.player-card.injured { border-left-color: #ef4444; }
+.player-card.on-loan { border-left-color: #38bdf8; }
+
+.jersey-watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -20px;
+  font-size: 120px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.05);
+  z-index: 0;
+}
+
+.position-tag {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.player-name {
+  margin: 15px 0 5px 0;
+  font-size: 1.4rem;
+  z-index: 1;
+  position: relative;
+}
+
+.player-meta {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  display: flex;
+  gap: 15px;
+}
+
+.card-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+  position: relative;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: #fca311;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.icon-btn.edit:hover { color: white; }
+.icon-btn.delete:hover { color: #ef4444; }
+
+
+.card-content {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  z-index: 1;
+  position: relative;
+}
+
+.image-box {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0; /* Image ko chota hone se rokta hai */
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.jersey-badge {
+  color: #14213d;
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #fca311;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.info-box {
+  flex-grow: 1;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.status-dot.active { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
+.status-dot.injured { background: #ef4444; box-shadow: 0 0 5px #ef4444; }
+
+.small-text {
+  font-size: 0.6rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.admin-meta {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  z-index: 1;
+  position: relative;
+}
+
+.admin-meta strong {
+  color: #475569;
+}

@@ -40,7 +40,7 @@ export class MatchesComponent implements OnInit {
   allMatches() {
   this.matchService.getAllMatches().subscribe({
     next: (response: any) => {
-      // Check if response is the array directly or contains an array
+      
       this.matchData.set(response);
     },
     error: (err) => {

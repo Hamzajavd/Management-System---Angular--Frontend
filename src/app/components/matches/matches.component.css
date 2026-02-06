@@ -5,6 +5,28 @@
   font-family: 'Inter', sans-serif;
 }
 
+.vs-circle {
+  background: rgba(255, 255, 255, 0.1);
+  color: #14213d;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 4px 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.match-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Team aur VS ke beech ka gap */
+ 
+}
+
+
+
+
+
 /* Header Section */
 .header-section {
   display: flex;
@@ -83,7 +105,7 @@
 }
 
 .minimal-table tr:hover td {
-  background-color: #f8fafc;
+  background-color: #d3d4d4;
 }
 
 /* Modern Pills for Status */
@@ -91,7 +113,7 @@
   cursor: pointer;
 }
 
-.status-wrapper {
+/* .status-wrapper {
   display: inline-flex;
   align-items: center;
   background: #f1f5f9;
@@ -100,26 +122,30 @@
   font-size: 11px;
   font-weight: 700;
   color: #475569;
-}
+} */
 
-.dot-indicator {
+/* .dot-indicator {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   margin-right: 8px;
   background: #94a3b8;
-}
+} */
 
-.status-wrapper.live {
+/* .status-wrapper.live {
   background: #fef2f2;
   color: #dc2626;
+} */
+
+.MATCHUP span{
+  gap: 1px;
 }
 
-.status-wrapper.live .dot-indicator {
+/* .status-wrapper.live .dot-indicator {
   background: #dc2626;
   box-shadow: 0 0 8px #dc2626;
   animation: pulse 2s infinite;
-}
+} */
 
 @keyframes pulse {
   0% { transform: scale(0.95); opacity: 1; }
@@ -127,9 +153,19 @@
   100% { transform: scale(0.95); opacity: 1; }
 }
 
-/* Typography Details */
-.matchup-text { font-weight: 500; color: #1e293b; }
-.vs-tiny { color: #94a3b8; font-weight: 400; font-size: 12px; margin: 0 4px; }
+
+
+
+.matchup-text { 
+  
+  font-weight: 500; 
+  color: #1e293b; 
+}
+/* .vs-tiny { 
+  color: #94a3b8; 
+  font-weight: 400; 
+  font-size: 12px; 
+  margin: 0 4px; } */
 .score-text { 
   font-weight: 800; 
   color: #0f172a; 

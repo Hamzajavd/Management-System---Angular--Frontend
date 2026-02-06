@@ -1,0 +1,72 @@
+
+
+<div class="dialog-wrapper">
+  <div class="dialog-header">
+    <div class="title-area">
+      <mat-icon class="header-icon">analytics</mat-icon>
+      <h2>Player Performance Profile</h2>
+    </div>
+    <button class="close-btn" (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="custom-scroll">
+    <div class="form-grid">
+      <div class="stat-box">
+        <label>Total Matches</label>
+        <div class="stat-content">
+          <mat-icon>sports_soccer</mat-icon>
+          <span class="value">{{ data.info.total_matches}}</span>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <label>Total Goals</label>
+        <div class="stat-content">
+          <mat-icon>emoji_events</mat-icon>
+          <span class="value">{{ data.info.total_goals}}</span>
+        </div>
+      </div>
+
+      <div class="stat-box full-width">
+        <label>Total Assists</label>
+        <div class="stat-content">
+          <mat-icon>assistant</mat-icon>
+          <span class="value">{{ data.info.total_assists}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="history-section">
+      <label class="section-label">Recent Match History</label>
+      <div class="table-container">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Opponent</th>
+              <th>Goals</th>
+              <th>Assists</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let match of data.history">
+              <td>{{ match.match_date | date:'mediumDate' }}</td>
+              <td class="team-name">{{ match.opponent_team }}</td>
+              <td class="count">{{ match.goals }}</td>
+              <td class="count">{{ match.assists }}</td>
+            </tr>
+            <tr *ngIf="!profileData?.history || profileData?.history?.length === 0">
+              <td colspan="4" class="no-data">No match history found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-footer">
+    <button class="submit-btn" (click)="dialogRef.close()">Done</button>
+  </mat-dialog-actions>
+</div>

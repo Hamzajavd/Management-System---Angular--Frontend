@@ -6,7 +6,7 @@
     </div>
     <button class="add-btn" (click)="addMatch()">+ NEW MATCH</button>
   </div>
-   <hr>
+  <hr>
 
 
 
@@ -47,10 +47,12 @@
 
           <td data-label="EVENT"><strong>{{ match.match_type }}</strong></td>
 
-          <td data-label="MATCHUP">
-            <span class="team">OUR TEAM</span>
-            <span class="vs">VS</span>
-            <span class="team">{{ match.opponent_team }}</span>
+          <td data-label="MATCHUP" class="matches">
+            <div class="match-wrapper">
+              <span class="team host">OUR TEAM</span>
+              <span class="vs-circle">VS</span>
+              <span class="team visitor">{{ match.opponent_team }}</span>
+            </div>
           </td>
 
           <td data-label="SCORE">

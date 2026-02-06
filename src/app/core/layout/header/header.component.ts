@@ -6,6 +6,9 @@ import { MatNavList } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from "@angular/router";
+import { AddUsersService } from '../../../services/add-users.service';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { AddUserComponent } from '../../../dialog/add-user/add-user.component';
 
 @Component({
   selector: 'app-header',
@@ -27,6 +30,12 @@ export class HeaderComponent {
   @Output() toggleSidebar = new EventEmitter<void>();
 
 
+constructor(
+  private registerUsers:AddUsersService,
+
+){}
+
+
   userPhoto: string | null = null;
 
 
@@ -45,4 +54,8 @@ export class HeaderComponent {
     localStorage.clear();
     window.location.reload(); // Ya router.navigate use karein
   }
+
+
+
+  
 }

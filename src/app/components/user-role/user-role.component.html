@@ -1,0 +1,68 @@
+<div class="management-container">
+  <div class="header-section">
+    <div class="heading">
+      <h2>User Management</h2>
+      <h5>Manage roles, positions and team members</h5>
+    </div>
+    <button class="add-btn" (click)="addUser()">+ NEW USER</button>
+  </div>
+  <hr>
+
+  <div class="table-wrapper">
+    <table class="minimal-table">
+      <thead>
+        <tr>
+          <th>ROLE</th>
+          <th>NAME</th>
+          <th>EMAIL</th>
+          <th>DETAILS</th>
+          <th>JOINED</th>
+          <th>ADD BY</th>
+          <th class="text-right">ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of usersList">
+          
+          <td data-label="ROLE">
+            <div class="status-pill" [ngClass]="user.role">
+              <span class="dot"></span>
+              {{ user.role | uppercase }}
+            </div>
+          </td>
+
+          <td data-label="NAME"><strong>{{ user.full_name }}</strong></td>
+
+          <td data-label="EMAIL" class="dim-text">{{ user.email }}</td>
+
+          <td data-label="DETAILS">
+            <div *ngIf="user.role === 'player'">
+              <span class="pos-badge">{{ user.position || 'N/A' }}</span>
+              <small class="jersey">#{{ user.jersey_number }}</small>
+            </div>
+            <span *ngIf="user.role !== 'player'">—</span>
+          </td>
+
+          <td data-label="JOINED" class="dim-text">
+            <div class="date-main">{{ user.created_at | date:'dd MMM yy' }}</div>
+          </td>
+
+          <td data-label="JOINED" class="dim-text">
+            <div class="date-main">{{ user.added_by }}</div>
+          </td>
+
+          <td class="text-right" data-label="ACTIONS">
+            <div class="action-links">
+              <button class="link-btn edit">EDIT</button>
+              <button class="link-btn delete">DELETE</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="usersList.length === 0" class="no-data">
+      No users found.
+    </div>
+  </div>
+</div>

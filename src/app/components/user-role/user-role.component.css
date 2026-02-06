@@ -1,0 +1,218 @@
+:host {
+  display: block;
+  background-color: #f8fafc; /* Subtle slate background */
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+}
+
+.vs-circle {
+  background: rgba(255, 255, 255, 0.1);
+  color: #14213d;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 4px 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.match-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Team aur VS ke beech ka gap */
+ 
+}
+
+
+
+
+
+/* Header Section */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.heading h2 {
+  font-size: 35px;
+  font-weight: 800;
+  color: #1e293b;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.heading h5 {
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #64748b;
+  font-weight: 400;
+  margin: 4px 0 0 0;
+}
+
+.add-btn {
+  background: #14213d;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  background: #fca311;
+  color: #0f172a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* Modern Table Wrapper */
+.table-wrapper {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e6e6e7;
+  overflow: hidden;
+  margin-top: 30px;
+}
+
+.minimal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.minimal-table th {
+  padding: 16px 24px;
+  text-align: center;
+  background: #fca311;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.minimal-table td {
+  padding: 20px 24px;
+  border-bottom: 1px solid #d1d1d1;
+  font-size: 14px;
+  color: #334155;
+  transition: background 0.2s;
+}
+
+.minimal-table tr:hover td {
+  background-color: #d3d4d4;
+}
+
+/* Modern Pills for Status */
+.status-cell-clickable {
+  cursor: pointer;
+}
+
+/* .status-wrapper {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+} */
+
+/* .dot-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: #94a3b8;
+} */
+
+/* .status-wrapper.live {
+  background: #fef2f2;
+  color: #dc2626;
+} */
+
+.MATCHUP span{
+  gap: 1px;
+}
+
+/* .status-wrapper.live .dot-indicator {
+  background: #dc2626;
+  box-shadow: 0 0 8px #dc2626;
+  animation: pulse 2s infinite;
+} */
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(0.95); opacity: 1; }
+}
+
+
+
+
+.matchup-text { 
+  
+  font-weight: 500; 
+  color: #1e293b; 
+}
+/* .vs-tiny { 
+  color: #94a3b8; 
+  font-weight: 400; 
+  font-size: 12px; 
+  margin: 0 4px; } */
+.score-text { 
+  font-weight: 800; 
+  color: #0f172a; 
+  background: #f1f5f9; 
+  padding: 4px 10px; 
+  border-radius: 6px;
+}
+
+/* Actions */
+.link-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #475569;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.link-btn:hover { background: #f1f5f9; border-color: #e2e8f0; }
+.link-btn.delete:hover { color: #dc2626; background: #fff1f2; border-color: #fecaca; }
+
+/* Responsive Grid (Mobile) */
+@media (max-width: 768px) {
+  :host { padding: 15px; }
+  thead { display: none; }
+  .minimal-table tr {
+    display: block;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    background: #fff;
+    padding: 10px;
+  }
+  .minimal-table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 5px;
+    border: none;
+  }
+  .minimal-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+}
